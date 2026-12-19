@@ -45,6 +45,14 @@ jobs:
         run: |
           aws ecr get-login-password --region us-east-1 | \
           docker login --username AWS --password-stdin 798701233543.dkr.ecr.us-east-1.amazonaws.com
+
+      - name: Download the artifacts
+        if: ${{ inputs.apptype == 'java' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.component }}-jar
+          path: ./
+
       - run: docker push 798701233543.dkr.ecr.us-east-1.amazonaws.com/${{ inputs.component }}
         name: Docker Push
 
