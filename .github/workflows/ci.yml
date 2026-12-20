@@ -79,7 +79,7 @@ jobs:
           argocd login $url --insecure --username admin --password $argocd_password
       - name: Create App in ArgoCD
         run: |
-          argocd app create ${{ inputs.component }} --repo https://github.com/kiranpanchavati9/roboshop-helm-v1 --path . --dest-namespace default --dest-server https://kubernetes.default.svc --values=dev-project-values/${{ inputs.component }}.yaml
+          argocd app create ${{ inputs.component }} --repo https://github.com/kiranpanchavati9/roboshop-helm-v1 --path . --dest-namespace default --dest-server https://kubernetes.default.svc --values=dev-project-values/${{ inputs.component }}.yaml --upsert
       - name: Sync App in ArgoCD
         run: |
           argocd app sync ${{ inputs.component }}
