@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: self-hosted
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4 
       - name: Maven Build
         if: ${{ inputs.apptype == 'java' }}
         run: mvn clean package
@@ -71,8 +71,12 @@ jobs:
           repository: kiranpanchavati9/roboshop-helm-v1
       - name: Get kubectl config
         run: aws eks update-kubeconfig --name dev-eks
-      - name: Helm deploy app
-        run: helm upgrade -i ${{ inputs.component }} . -f dev-project-values/${{ inputs.component }}.yaml
+      - name: argocd login
+        run: |
+          url=$(kubectl get svc argocd-server -o jsonpath='{.status.loadBalancer.ingress[*].hostname}')
+          argocd_password=$(kubectl get secrets argocd-initial-admin-secret -o jsonpath='{.data.password}' |  base64 --decode)
+          echo $url $argocd_password
+          
 
   qa-deploy:
     needs: dev-deploy
